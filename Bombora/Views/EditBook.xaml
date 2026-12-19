@@ -1,0 +1,70 @@
+﻿<Window x:Class="Bombora.Views.EditBook"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Bombora.Views"
+        mc:Ignorable="d"
+        Title="Книга" Height="450" Width="800">
+    <Window.Resources>
+        <Style TargetType="TextBlock">
+            <Setter Property="Width" Value="100"/>
+        </Style>
+        <Style TargetType="TextBox">
+            <Setter Property="Width" Value="300"/>
+        </Style>
+        <Style TargetType="ComboBox">
+            <Setter Property="Width" Value="200"/>
+        </Style>
+    </Window.Resources>
+    <Grid Margin="20">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="Auto"/>
+        </Grid.ColumnDefinitions>
+        <StackPanel>
+            <StackPanel Orientation="Horizontal" Margin="0,5">
+                <TextBlock Text="ISBN:"/>
+                <TextBox x:Name="tbISBN" Text="{Binding ISBN}"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" Margin="0,5">
+                <TextBlock Text="Название:"/>
+                <TextBox x:Name="tbНазвание" Text="{Binding Название_книги}"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" Margin="0,5">
+                <TextBlock Text="Автор:"/>
+                <ComboBox x:Name="cbАвтор" SelectedValue="{Binding Автор}" SelectedValuePath="ID_Автора" DisplayMemberPath="Автор_книги"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" Margin="0,5">
+                <TextBlock Text="Издание:"/>
+                <ComboBox x:Name="cbИздание" SelectedValue="{Binding Издательство}" SelectedValuePath="ID_Издательства" DisplayMemberPath="Название_издательства"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" Margin="0,5">
+                <TextBlock Text="Год выпуска:"/>
+                <TextBox x:Name="tbВыпуск" Text="{Binding Год_выпуска}"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" Margin="0,5">
+                <TextBlock Text="Жанр:"/>
+                <ComboBox x:Name="cbЖанр" SelectedValue="{Binding Жанр}" SelectedValuePath="ID_Жанра" DisplayMemberPath="Название_жанра"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" Margin="0,5">
+                <TextBlock Text="Кол-во страниц:"/>
+                <TextBox x:Name="tbКоличество" Text="{Binding Количество_страниц}"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" Margin="0,5">
+                <TextBlock Text="Примечание:"/>
+                <TextBox x:Name="tbПримечание" Text="{Binding Примечание}"  Height="60"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" Margin="0,5">
+                <TextBlock Text="Наличие:"/>
+                <CheckBox x:Name="cНаличие" IsChecked="{Binding Наличие}"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" Margin="0,5">
+                <TextBlock Text="Фото:"/>
+                <TextBox x:Name="tbФото" Text="{Binding Фото_обложки}"/>
+            </StackPanel>
+            <Button Content="Сохранить" HorizontalAlignment="Right" Width="100" Click="Save"/>
+        </StackPanel>
+        <Image x:Name="Обложка" Grid.Column="1" Height="200" Width="150" Margin="10,0" HorizontalAlignment="Right" VerticalAlignment="Top" Source="{Binding URL_фото}" Stretch="Uniform"/>
+    </Grid>
+</Window>

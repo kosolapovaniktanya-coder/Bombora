@@ -1,0 +1,94 @@
+﻿<Window x:Class="Bombora.Views.Chitatel"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Bombora.Views"
+        mc:Ignorable="d"
+        Title="Личный кабинет" Height="500" Width="800">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="50"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <Button Content="Назад" Click="Exit" HorizontalAlignment="Right" VerticalAlignment="Top"/>
+        <StackPanel>
+            <TextBlock Text="{Binding ФИО_читателя}" HorizontalAlignment="Left" FontSize="20" FontWeight="Bold"/>
+            <StackPanel Orientation="Horizontal"  HorizontalAlignment="Stretch">
+                <TextBlock Text="{Binding Телефон_читателя, StringFormat={}+7{0}}"/>
+                <TextBlock Text="{Binding Рождение_читателя, StringFormat={}{0:dd.MM.yyyy}}" Margin="20,0"/>
+                <TextBlock Text="{Binding Адрес_читателя}"/>
+            </StackPanel>
+        </StackPanel>
+        <TabControl Grid.Row="1">
+            <TabItem Header="Каталог книг">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="80"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,3">
+                                <TextBlock Text="Поиск по названию:" Width="120"/>
+                                <TextBox x:Name="tbНазвание" Width="200"/>
+                                <Button Content="Примеить" Width="80" Click="Find" Margin="5,0"/>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,3">
+                                <TextBlock Text="Поиск по автору:" Width="120"/>
+                                <TextBox x:Name="tbАвтор" Width="200"/>
+                                <Button Content="Сбросить" Width="80" Click="Reset"  Margin="5,0"/>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,3">
+                                <TextBlock Text="Поиск по жанру:" Width="120"/>
+                                <TextBox x:Name="tbЖанр" Width="200"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </Grid>
+                    <DataGrid x:Name="dgKatl" Grid.Row="1" AutoGenerateColumns="False" ScrollViewer.VerticalScrollBarVisibility="Auto">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="ISBN" Binding="{Binding ISBN}"></DataGridTextColumn>
+                            <DataGridTextColumn Header="Название" Binding="{Binding Название_книги}"></DataGridTextColumn>
+                            <DataGridTextColumn Header="Автор" Binding="{Binding Автор}"></DataGridTextColumn>
+                            <DataGridTextColumn Header="Жанр" Binding="{Binding Жанр}"></DataGridTextColumn>
+                            <DataGridTemplateColumn Header="Наличие">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <CheckBox IsEnabled="False" IsChecked="{Binding Наличие}"/>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                            <DataGridTemplateColumn Header="Обложка">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Image Source="{Binding URL_фото}" Width="60" Height="80"/>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+            <TabItem Header="История">
+                <DataGrid x:Name="dgChit" AutoGenerateColumns="False" ScrollViewer.VerticalScrollBarVisibility="Auto">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Принял" Binding="{Binding Дата_приема,StringFormat={}{0:dd.MM.yyyy}}"></DataGridTextColumn>
+                        <DataGridTextColumn Header="Сдал" Binding="{Binding Дата_сдачи, StringFormat={}{0:dd.MM.yyyy}}"></DataGridTextColumn>
+                        <DataGridTextColumn Header="Книга" Binding="{Binding Книга1.Название_книги}"></DataGridTextColumn>
+                        <DataGridTemplateColumn Header="Обложка">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Image Source="{Binding Книга1.URL_фото}" Width="60" Height="80"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </TabItem>
+        </TabControl>
+    </Grid>
+</Window>

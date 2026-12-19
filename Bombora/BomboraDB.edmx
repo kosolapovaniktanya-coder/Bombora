@@ -1,0 +1,612 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema Namespace="Хранилище user25Model" Provider="System.Data.SqlClient" ProviderManifestToken="2008" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="Библиотекарь">
+          <Key>
+            <PropertyRef Name="ID_Библиотекаря" />
+          </Key>
+          <Property Name="ID_Библиотекаря" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ФИО_библиотекаря" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Телефон_библиотекаря" Type="nchar" MaxLength="10" Nullable="false" />
+          <Property Name="Адрес_библиотекаря" Type="nvarchar" MaxLength="20" Nullable="false" />
+          <Property Name="Пароль_библиотекаря" Type="varchar" MaxLength="12" Nullable="false" />
+        </EntityType>
+        <EntityType Name="ВозрастноеОграничение">
+          <Key>
+            <PropertyRef Name="ID_Возраста" />
+          </Key>
+          <Property Name="ID_Возраста" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Возраст" Type="nchar" MaxLength="3" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Издательство">
+          <Key>
+            <PropertyRef Name="ID_Издательства" />
+          </Key>
+          <Property Name="ID_Издательства" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Название_издательства" Type="nvarchar" MaxLength="30" Nullable="false" />
+          <Property Name="Страна" Type="int" />
+          <Property Name="Год_основания" Type="int" Nullable="false" />
+          <Property Name="Партнер" Type="nvarchar" MaxLength="30" />
+        </EntityType>
+        <EntityType Name="Книга">
+          <Key>
+            <PropertyRef Name="ISBN" />
+          </Key>
+          <Property Name="ISBN" Type="nchar" MaxLength="13" Nullable="false" />
+          <Property Name="Фото_обложки" Type="nvarchar" MaxLength="200" />
+          <Property Name="Название_книги" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Автор" Type="int" />
+          <Property Name="Издательство" Type="int" />
+          <Property Name="Год_выпуска" Type="int" Nullable="false" />
+          <Property Name="Жанр" Type="int" />
+          <Property Name="Количество_страниц" Type="int" Nullable="false" />
+          <Property Name="Примечание" Type="nvarchar" MaxLength="100" />
+          <Property Name="Наличие" Type="bit" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Писатель">
+          <Key>
+            <PropertyRef Name="ID_Автора" />
+          </Key>
+          <Property Name="ID_Автора" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Автор_книги" Type="nvarchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Рубрикатор">
+          <Key>
+            <PropertyRef Name="ID_Жанра" />
+          </Key>
+          <Property Name="ID_Жанра" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Название_жанра" Type="nvarchar" MaxLength="20" Nullable="false" />
+          <Property Name="Возрастная_категория" Type="int" />
+        </EntityType>
+        <EntityType Name="Страна">
+          <Key>
+            <PropertyRef Name="ID_Страны" />
+          </Key>
+          <Property Name="ID_Страны" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Название_страны" Type="nvarchar" MaxLength="20" Nullable="false" />
+        </EntityType>
+        <!--Ошибки, обнаруженные при создании:
+предупреждение 6002: В таблице или представлении "user25.dbo.Формуляр" не определен первичный ключ. Ключ был выведен, а определение таблицы или представления было создано в режиме только для чтения.-->
+        <EntityType Name="Формуляр">
+          <Key>
+            <PropertyRef Name="Дата_приема" />
+            <PropertyRef Name="Дата_сдачи" />
+          </Key>
+          <Property Name="Формуляр" Type="int" />
+          <Property Name="Книга" Type="nchar" MaxLength="13" />
+          <Property Name="Дата_приема" Type="date" Nullable="false" />
+          <Property Name="Дата_сдачи" Type="date" Nullable="false" />
+          <Property Name="Библиотекарь" Type="int" />
+        </EntityType>
+        <EntityType Name="Читатель">
+          <Key>
+            <PropertyRef Name="ID_Формуляра" />
+          </Key>
+          <Property Name="ID_Формуляра" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ФИО_читателя" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Рождение_читателя" Type="date" Nullable="false" />
+          <Property Name="Телефон_читателя" Type="nchar" MaxLength="10" Nullable="false" />
+          <Property Name="Адрес_читателя" Type="nvarchar" MaxLength="20" Nullable="false" />
+          <Property Name="Пароль_читателя" Type="varchar" MaxLength="12" Nullable="false" />
+        </EntityType>
+        <Association Name="FK_Издательство_Страна">
+          <End Role="Страна" Type="Self.Страна" Multiplicity="0..1" />
+          <End Role="Издательство" Type="Self.Издательство" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Страна">
+              <PropertyRef Name="ID_Страны" />
+            </Principal>
+            <Dependent Role="Издательство">
+              <PropertyRef Name="Страна" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Книга_Издательство">
+          <End Role="Издательство" Type="Self.Издательство" Multiplicity="0..1" />
+          <End Role="Книга" Type="Self.Книга" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Издательство">
+              <PropertyRef Name="ID_Издательства" />
+            </Principal>
+            <Dependent Role="Книга">
+              <PropertyRef Name="Издательство" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Книга_Писатель">
+          <End Role="Писатель" Type="Self.Писатель" Multiplicity="0..1" />
+          <End Role="Книга" Type="Self.Книга" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Писатель">
+              <PropertyRef Name="ID_Автора" />
+            </Principal>
+            <Dependent Role="Книга">
+              <PropertyRef Name="Автор" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Книга_Рубрикатор">
+          <End Role="Рубрикатор" Type="Self.Рубрикатор" Multiplicity="0..1" />
+          <End Role="Книга" Type="Self.Книга" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Рубрикатор">
+              <PropertyRef Name="ID_Жанра" />
+            </Principal>
+            <Dependent Role="Книга">
+              <PropertyRef Name="Жанр" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Рубрикатор_ВозрастноеОграничение">
+          <End Role="ВозрастноеОграничение" Type="Self.ВозрастноеОграничение" Multiplicity="0..1" />
+          <End Role="Рубрикатор" Type="Self.Рубрикатор" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ВозрастноеОграничение">
+              <PropertyRef Name="ID_Возраста" />
+            </Principal>
+            <Dependent Role="Рубрикатор">
+              <PropertyRef Name="Возрастная_категория" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Формуляр_Библиотекарь">
+          <End Role="Библиотекарь" Type="Self.Библиотекарь" Multiplicity="0..1" />
+          <End Role="Формуляр" Type="Self.Формуляр" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Библиотекарь">
+              <PropertyRef Name="ID_Библиотекаря" />
+            </Principal>
+            <Dependent Role="Формуляр">
+              <PropertyRef Name="Библиотекарь" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Формуляр_Книга">
+          <End Role="Книга" Type="Self.Книга" Multiplicity="0..1" />
+          <End Role="Формуляр" Type="Self.Формуляр" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Книга">
+              <PropertyRef Name="ISBN" />
+            </Principal>
+            <Dependent Role="Формуляр">
+              <PropertyRef Name="Книга" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Формуляр_Читатель">
+          <End Role="Читатель" Type="Self.Читатель" Multiplicity="0..1" />
+          <End Role="Формуляр" Type="Self.Формуляр" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Читатель">
+              <PropertyRef Name="ID_Формуляра" />
+            </Principal>
+            <Dependent Role="Формуляр">
+              <PropertyRef Name="Формуляр" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="Хранилище user25ModelContainer">
+          <EntitySet Name="Библиотекарь" EntityType="Self.Библиотекарь" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ВозрастноеОграничение" EntityType="Self.ВозрастноеОграничение" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Издательство" EntityType="Self.Издательство" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Книга" EntityType="Self.Книга" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Писатель" EntityType="Self.Писатель" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Рубрикатор" EntityType="Self.Рубрикатор" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Страна" EntityType="Self.Страна" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Читатель" EntityType="Self.Читатель" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Формуляр" EntityType="Self.Формуляр" store:Type="Tables" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+[Формуляр].[Формуляр] AS [Формуляр], 
+[Формуляр].[Книга] AS [Книга], 
+[Формуляр].[Дата_приема] AS [Дата_приема], 
+[Формуляр].[Дата_сдачи] AS [Дата_сдачи], 
+[Формуляр].[Библиотекарь] AS [Библиотекарь]
+FROM [dbo].[Формуляр] AS [Формуляр]</DefiningQuery>
+          </EntitySet>
+          <AssociationSet Name="FK_Издательство_Страна" Association="Self.FK_Издательство_Страна">
+            <End Role="Страна" EntitySet="Страна" />
+            <End Role="Издательство" EntitySet="Издательство" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Книга_Издательство" Association="Self.FK_Книга_Издательство">
+            <End Role="Издательство" EntitySet="Издательство" />
+            <End Role="Книга" EntitySet="Книга" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Книга_Писатель" Association="Self.FK_Книга_Писатель">
+            <End Role="Писатель" EntitySet="Писатель" />
+            <End Role="Книга" EntitySet="Книга" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Книга_Рубрикатор" Association="Self.FK_Книга_Рубрикатор">
+            <End Role="Рубрикатор" EntitySet="Рубрикатор" />
+            <End Role="Книга" EntitySet="Книга" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Рубрикатор_ВозрастноеОграничение" Association="Self.FK_Рубрикатор_ВозрастноеОграничение">
+            <End Role="ВозрастноеОграничение" EntitySet="ВозрастноеОграничение" />
+            <End Role="Рубрикатор" EntitySet="Рубрикатор" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Формуляр_Библиотекарь" Association="Self.FK_Формуляр_Библиотекарь">
+            <End Role="Библиотекарь" EntitySet="Библиотекарь" />
+            <End Role="Формуляр" EntitySet="Формуляр" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Формуляр_Книга" Association="Self.FK_Формуляр_Книга">
+            <End Role="Книга" EntitySet="Книга" />
+            <End Role="Формуляр" EntitySet="Формуляр" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Формуляр_Читатель" Association="Self.FK_Формуляр_Читатель">
+            <End Role="Читатель" EntitySet="Читатель" />
+            <End Role="Формуляр" EntitySet="Формуляр" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="user25Model" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="Библиотекарь">
+          <Key>
+            <PropertyRef Name="ID_Библиотекаря" />
+          </Key>
+          <Property Name="ID_Библиотекаря" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ФИО_библиотекаря" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Телефон_библиотекаря" Type="String" MaxLength="10" FixedLength="true" Unicode="true" Nullable="false" />
+          <Property Name="Адрес_библиотекаря" Type="String" MaxLength="20" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Пароль_библиотекаря" Type="String" MaxLength="12" FixedLength="false" Unicode="false" Nullable="false" />
+          <NavigationProperty Name="Формуляр" Relationship="Self.FK_Формуляр_Библиотекарь" FromRole="Библиотекарь" ToRole="Формуляр" />
+        </EntityType>
+        <EntityType Name="ВозрастноеОграничение">
+          <Key>
+            <PropertyRef Name="ID_Возраста" />
+          </Key>
+          <Property Name="ID_Возраста" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Возраст" Type="String" MaxLength="3" FixedLength="true" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="Рубрикатор" Relationship="Self.FK_Рубрикатор_ВозрастноеОграничение" FromRole="ВозрастноеОграничение" ToRole="Рубрикатор" />
+        </EntityType>
+        <EntityType Name="Издательство">
+          <Key>
+            <PropertyRef Name="ID_Издательства" />
+          </Key>
+          <Property Name="ID_Издательства" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Название_издательства" Type="String" MaxLength="30" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Страна" Type="Int32" />
+          <Property Name="Год_основания" Type="Int32" Nullable="false" />
+          <Property Name="Партнер" Type="String" MaxLength="30" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Страна1" Relationship="Self.FK_Издательство_Страна" FromRole="Издательство" ToRole="Страна" />
+          <NavigationProperty Name="Книга" Relationship="Self.FK_Книга_Издательство" FromRole="Издательство" ToRole="Книга" />
+        </EntityType>
+        <EntityType Name="Книга">
+          <Key>
+            <PropertyRef Name="ISBN" />
+          </Key>
+          <Property Name="ISBN" Type="String" MaxLength="13" FixedLength="true" Unicode="true" Nullable="false" />
+          <Property Name="Фото_обложки" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="Название_книги" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Автор" Type="Int32" />
+          <Property Name="Издательство" Type="Int32" />
+          <Property Name="Год_выпуска" Type="Int32" Nullable="false" />
+          <Property Name="Жанр" Type="Int32" />
+          <Property Name="Количество_страниц" Type="Int32" Nullable="false" />
+          <Property Name="Примечание" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="Наличие" Type="Boolean" Nullable="false" />
+          <NavigationProperty Name="Издательство1" Relationship="Self.FK_Книга_Издательство" FromRole="Книга" ToRole="Издательство" />
+          <NavigationProperty Name="Писатель" Relationship="Self.FK_Книга_Писатель" FromRole="Книга" ToRole="Писатель" />
+          <NavigationProperty Name="Рубрикатор" Relationship="Self.FK_Книга_Рубрикатор" FromRole="Книга" ToRole="Рубрикатор" />
+          <NavigationProperty Name="Формуляр" Relationship="Self.FK_Формуляр_Книга" FromRole="Книга" ToRole="Формуляр" />
+        </EntityType>
+        <EntityType Name="Писатель">
+          <Key>
+            <PropertyRef Name="ID_Автора" />
+          </Key>
+          <Property Name="ID_Автора" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Автор_книги" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="Книга" Relationship="Self.FK_Книга_Писатель" FromRole="Писатель" ToRole="Книга" />
+        </EntityType>
+        <EntityType Name="Рубрикатор">
+          <Key>
+            <PropertyRef Name="ID_Жанра" />
+          </Key>
+          <Property Name="ID_Жанра" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Название_жанра" Type="String" MaxLength="20" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Возрастная_категория" Type="Int32" />
+          <NavigationProperty Name="ВозрастноеОграничение" Relationship="Self.FK_Рубрикатор_ВозрастноеОграничение" FromRole="Рубрикатор" ToRole="ВозрастноеОграничение" />
+          <NavigationProperty Name="Книга" Relationship="Self.FK_Книга_Рубрикатор" FromRole="Рубрикатор" ToRole="Книга" />
+        </EntityType>
+        <EntityType Name="Страна">
+          <Key>
+            <PropertyRef Name="ID_Страны" />
+          </Key>
+          <Property Name="ID_Страны" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Название_страны" Type="String" MaxLength="20" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="Издательство" Relationship="Self.FK_Издательство_Страна" FromRole="Страна" ToRole="Издательство" />
+        </EntityType>
+        <EntityType Name="Читатель">
+          <Key>
+            <PropertyRef Name="ID_Формуляра" />
+          </Key>
+          <Property Name="ID_Формуляра" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ФИО_читателя" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Рождение_читателя" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="Телефон_читателя" Type="String" MaxLength="10" FixedLength="true" Unicode="true" Nullable="false" />
+          <Property Name="Адрес_читателя" Type="String" MaxLength="20" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Пароль_читателя" Type="String" MaxLength="12" FixedLength="false" Unicode="false" Nullable="false" />
+          <NavigationProperty Name="Формуляр" Relationship="Self.FK_Формуляр_Читатель" FromRole="Читатель" ToRole="Формуляр" />
+        </EntityType>
+        <EntityType Name="Формуляр">
+          <Key>
+            <PropertyRef Name="Дата_приема" />
+            <PropertyRef Name="Дата_сдачи" />
+          </Key>
+          <Property Name="Формуляр1" Type="Int32" />
+          <Property Name="Книга" Type="String" MaxLength="13" FixedLength="true" Unicode="true" />
+          <Property Name="Дата_приема" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="Дата_сдачи" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="Библиотекарь" Type="Int32" />
+          <NavigationProperty Name="Библиотекарь1" Relationship="Self.FK_Формуляр_Библиотекарь" FromRole="Формуляр" ToRole="Библиотекарь" />
+          <NavigationProperty Name="Книга1" Relationship="Self.FK_Формуляр_Книга" FromRole="Формуляр" ToRole="Книга" />
+          <NavigationProperty Name="Читатель" Relationship="Self.FK_Формуляр_Читатель" FromRole="Формуляр" ToRole="Читатель" />
+        </EntityType>
+        <Association Name="FK_Формуляр_Библиотекарь">
+          <End Role="Библиотекарь" Type="Self.Библиотекарь" Multiplicity="0..1" />
+          <End Role="Формуляр" Type="Self.Формуляр" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Библиотекарь">
+              <PropertyRef Name="ID_Библиотекаря" />
+            </Principal>
+            <Dependent Role="Формуляр">
+              <PropertyRef Name="Библиотекарь" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Рубрикатор_ВозрастноеОграничение">
+          <End Role="ВозрастноеОграничение" Type="Self.ВозрастноеОграничение" Multiplicity="0..1" />
+          <End Role="Рубрикатор" Type="Self.Рубрикатор" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ВозрастноеОграничение">
+              <PropertyRef Name="ID_Возраста" />
+            </Principal>
+            <Dependent Role="Рубрикатор">
+              <PropertyRef Name="Возрастная_категория" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Издательство_Страна">
+          <End Role="Страна" Type="Self.Страна" Multiplicity="0..1" />
+          <End Role="Издательство" Type="Self.Издательство" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Страна">
+              <PropertyRef Name="ID_Страны" />
+            </Principal>
+            <Dependent Role="Издательство">
+              <PropertyRef Name="Страна" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Книга_Издательство">
+          <End Role="Издательство" Type="Self.Издательство" Multiplicity="0..1" />
+          <End Role="Книга" Type="Self.Книга" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Издательство">
+              <PropertyRef Name="ID_Издательства" />
+            </Principal>
+            <Dependent Role="Книга">
+              <PropertyRef Name="Издательство" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Книга_Писатель">
+          <End Role="Писатель" Type="Self.Писатель" Multiplicity="0..1" />
+          <End Role="Книга" Type="Self.Книга" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Писатель">
+              <PropertyRef Name="ID_Автора" />
+            </Principal>
+            <Dependent Role="Книга">
+              <PropertyRef Name="Автор" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Книга_Рубрикатор">
+          <End Role="Рубрикатор" Type="Self.Рубрикатор" Multiplicity="0..1" />
+          <End Role="Книга" Type="Self.Книга" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Рубрикатор">
+              <PropertyRef Name="ID_Жанра" />
+            </Principal>
+            <Dependent Role="Книга">
+              <PropertyRef Name="Жанр" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Формуляр_Книга">
+          <End Role="Книга" Type="Self.Книга" Multiplicity="0..1" />
+          <End Role="Формуляр" Type="Self.Формуляр" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Книга">
+              <PropertyRef Name="ISBN" />
+            </Principal>
+            <Dependent Role="Формуляр">
+              <PropertyRef Name="Книга" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Формуляр_Читатель">
+          <End Role="Читатель" Type="Self.Читатель" Multiplicity="0..1" />
+          <End Role="Формуляр" Type="Self.Формуляр" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Читатель">
+              <PropertyRef Name="ID_Формуляра" />
+            </Principal>
+            <Dependent Role="Формуляр">
+              <PropertyRef Name="Формуляр1" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="user25Entities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="Библиотекарь" EntityType="Self.Библиотекарь" />
+          <EntitySet Name="ВозрастноеОграничение" EntityType="Self.ВозрастноеОграничение" />
+          <EntitySet Name="Издательство" EntityType="Self.Издательство" />
+          <EntitySet Name="Книга" EntityType="Self.Книга" />
+          <EntitySet Name="Писатель" EntityType="Self.Писатель" />
+          <EntitySet Name="Рубрикатор" EntityType="Self.Рубрикатор" />
+          <EntitySet Name="Страна" EntityType="Self.Страна" />
+          <EntitySet Name="Читатель" EntityType="Self.Читатель" />
+          <EntitySet Name="Формуляр" EntityType="Self.Формуляр" />
+          <AssociationSet Name="FK_Формуляр_Библиотекарь" Association="Self.FK_Формуляр_Библиотекарь">
+            <End Role="Библиотекарь" EntitySet="Библиотекарь" />
+            <End Role="Формуляр" EntitySet="Формуляр" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Рубрикатор_ВозрастноеОграничение" Association="Self.FK_Рубрикатор_ВозрастноеОграничение">
+            <End Role="ВозрастноеОграничение" EntitySet="ВозрастноеОграничение" />
+            <End Role="Рубрикатор" EntitySet="Рубрикатор" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Издательство_Страна" Association="Self.FK_Издательство_Страна">
+            <End Role="Страна" EntitySet="Страна" />
+            <End Role="Издательство" EntitySet="Издательство" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Книга_Издательство" Association="Self.FK_Книга_Издательство">
+            <End Role="Издательство" EntitySet="Издательство" />
+            <End Role="Книга" EntitySet="Книга" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Книга_Писатель" Association="Self.FK_Книга_Писатель">
+            <End Role="Писатель" EntitySet="Писатель" />
+            <End Role="Книга" EntitySet="Книга" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Книга_Рубрикатор" Association="Self.FK_Книга_Рубрикатор">
+            <End Role="Рубрикатор" EntitySet="Рубрикатор" />
+            <End Role="Книга" EntitySet="Книга" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Формуляр_Книга" Association="Self.FK_Формуляр_Книга">
+            <End Role="Книга" EntitySet="Книга" />
+            <End Role="Формуляр" EntitySet="Формуляр" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Формуляр_Читатель" Association="Self.FK_Формуляр_Читатель">
+            <End Role="Читатель" EntitySet="Читатель" />
+            <End Role="Формуляр" EntitySet="Формуляр" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="Хранилище user25ModelContainer" CdmEntityContainer="user25Entities">
+          <EntitySetMapping Name="Библиотекарь">
+            <EntityTypeMapping TypeName="user25Model.Библиотекарь">
+              <MappingFragment StoreEntitySet="Библиотекарь">
+                <ScalarProperty Name="ID_Библиотекаря" ColumnName="ID_Библиотекаря" />
+                <ScalarProperty Name="ФИО_библиотекаря" ColumnName="ФИО_библиотекаря" />
+                <ScalarProperty Name="Телефон_библиотекаря" ColumnName="Телефон_библиотекаря" />
+                <ScalarProperty Name="Адрес_библиотекаря" ColumnName="Адрес_библиотекаря" />
+                <ScalarProperty Name="Пароль_библиотекаря" ColumnName="Пароль_библиотекаря" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ВозрастноеОграничение">
+            <EntityTypeMapping TypeName="user25Model.ВозрастноеОграничение">
+              <MappingFragment StoreEntitySet="ВозрастноеОграничение">
+                <ScalarProperty Name="ID_Возраста" ColumnName="ID_Возраста" />
+                <ScalarProperty Name="Возраст" ColumnName="Возраст" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Издательство">
+            <EntityTypeMapping TypeName="user25Model.Издательство">
+              <MappingFragment StoreEntitySet="Издательство">
+                <ScalarProperty Name="ID_Издательства" ColumnName="ID_Издательства" />
+                <ScalarProperty Name="Название_издательства" ColumnName="Название_издательства" />
+                <ScalarProperty Name="Страна" ColumnName="Страна" />
+                <ScalarProperty Name="Год_основания" ColumnName="Год_основания" />
+                <ScalarProperty Name="Партнер" ColumnName="Партнер" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Книга">
+            <EntityTypeMapping TypeName="user25Model.Книга">
+              <MappingFragment StoreEntitySet="Книга">
+                <ScalarProperty Name="ISBN" ColumnName="ISBN" />
+                <ScalarProperty Name="Фото_обложки" ColumnName="Фото_обложки" />
+                <ScalarProperty Name="Название_книги" ColumnName="Название_книги" />
+                <ScalarProperty Name="Автор" ColumnName="Автор" />
+                <ScalarProperty Name="Издательство" ColumnName="Издательство" />
+                <ScalarProperty Name="Год_выпуска" ColumnName="Год_выпуска" />
+                <ScalarProperty Name="Жанр" ColumnName="Жанр" />
+                <ScalarProperty Name="Количество_страниц" ColumnName="Количество_страниц" />
+                <ScalarProperty Name="Примечание" ColumnName="Примечание" />
+                <ScalarProperty Name="Наличие" ColumnName="Наличие" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Писатель">
+            <EntityTypeMapping TypeName="user25Model.Писатель">
+              <MappingFragment StoreEntitySet="Писатель">
+                <ScalarProperty Name="ID_Автора" ColumnName="ID_Автора" />
+                <ScalarProperty Name="Автор_книги" ColumnName="Автор_книги" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Рубрикатор">
+            <EntityTypeMapping TypeName="user25Model.Рубрикатор">
+              <MappingFragment StoreEntitySet="Рубрикатор">
+                <ScalarProperty Name="ID_Жанра" ColumnName="ID_Жанра" />
+                <ScalarProperty Name="Название_жанра" ColumnName="Название_жанра" />
+                <ScalarProperty Name="Возрастная_категория" ColumnName="Возрастная_категория" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Страна">
+            <EntityTypeMapping TypeName="user25Model.Страна">
+              <MappingFragment StoreEntitySet="Страна">
+                <ScalarProperty Name="ID_Страны" ColumnName="ID_Страны" />
+                <ScalarProperty Name="Название_страны" ColumnName="Название_страны" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Читатель">
+            <EntityTypeMapping TypeName="user25Model.Читатель">
+              <MappingFragment StoreEntitySet="Читатель">
+                <ScalarProperty Name="ID_Формуляра" ColumnName="ID_Формуляра" />
+                <ScalarProperty Name="ФИО_читателя" ColumnName="ФИО_читателя" />
+                <ScalarProperty Name="Рождение_читателя" ColumnName="Рождение_читателя" />
+                <ScalarProperty Name="Телефон_читателя" ColumnName="Телефон_читателя" />
+                <ScalarProperty Name="Адрес_читателя" ColumnName="Адрес_читателя" />
+                <ScalarProperty Name="Пароль_читателя" ColumnName="Пароль_читателя" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Формуляр">
+            <EntityTypeMapping TypeName="user25Model.Формуляр">
+              <MappingFragment StoreEntitySet="Формуляр">
+                <ScalarProperty Name="Формуляр1" ColumnName="Формуляр" />
+                <ScalarProperty Name="Книга" ColumnName="Книга" />
+                <ScalarProperty Name="Дата_приема" ColumnName="Дата_приема" />
+                <ScalarProperty Name="Дата_сдачи" ColumnName="Дата_сдачи" />
+                <ScalarProperty Name="Библиотекарь" ColumnName="Библиотекарь" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="false" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="true" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="Нет" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>
